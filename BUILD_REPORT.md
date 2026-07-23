@@ -210,3 +210,113 @@ Inspected only; not modified:
 ```
 
 Audit verdict: **all checks passed**. Proceeding to a single commit on `main` with message `Add reusable IEEE conference Overleaf template`. Generated PDFs, auxiliaries, and `dist/` are excluded from the commit.
+
+---
+
+## Preliminary front-matter migration (local, uncommitted)
+
+Date (UTC): 2026-07-23
+
+Starting point: clean `main` at `aaf8cd6` (prior bug fixes already committed). No destructive git operations used.
+
+### Commands executed
+
+```bash
+./scripts/clean.sh
+./scripts/build.sh
+latexmk -pdf -outdir=tests tests/smoke-test.tex
+./scripts/package-overleaf.sh
+unzip -q dist/ieee-conference-overleaf-template.zip -d /tmp/ieee-prelim-zip
+cd /tmp/ieee-prelim-zip && latexmk -pdf main.tex
+sha256sum IEEEtran.cls
+stat -c '%a %n' IEEEtran.cls
+grep -RInF 'sections/00-abstract' . --exclude-dir=.git --exclude='*.pdf' --exclude='*.zip'
+grep -n 'begin{IEEEkeywords}' main.tex
+grep -n 'end{IEEEkeywords}' main.tex
+```
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Production `./scripts/build.sh` | Success (`main.pdf`) |
+| Smoke test | Success (`tests/smoke-test.pdf`) |
+| Extracted ZIP compile | Success |
+| Final logs (prod / smoke / ZIP) | No errors; no undefined refs/citations |
+| `sections/00-abstract.tex` | Removed; absent from ZIP |
+| Inline `IEEEkeywords` in `main.tex` | None |
+| `main.tex` inputs `preliminary/{00-title,01-abstract,02-keywords}` | Present |
+| PDF order | Title → authors → abstract → index terms → I. Introduction |
+| ZIP members `preliminary/*.tex` | Verified present |
+| `IEEEtran.cls` SHA-256 | `c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55` |
+| `IEEEtran.cls` mode | `644` |
+| Prior bug fixes preserved | minipage figures; no `bibtex \|\| true`; ZIP `mapfile` checks; smoke-test fixes |
+
+Historical ZIP listings above that mention `sections/00-abstract.tex` describe the pre-migration tree and are superseded by this section.
+
+---
+
+## Authors into preliminary/ (local, uncommitted)
+
+Date (UTC): 2026-07-23
+
+Built on the previous uncommitted preliminary layout and committed fixes in `aaf8cd6`.
+
+### Commands executed
+
+```bash
+./scripts/clean.sh
+./scripts/build.sh
+latexmk -pdf -outdir=tests tests/smoke-test.tex
+./scripts/package-overleaf.sh
+unzip -Z1 dist/ieee-conference-overleaf-template.zip
+unzip -q dist/ieee-conference-overleaf-template.zip -d /tmp/ieee-auth-zip
+cd /tmp/ieee-auth-zip && latexmk -pdf main.tex
+sha256sum IEEEtran.cls
+stat -c '%a %n' IEEEtran.cls
+find preliminary -maxdepth 1 -type f -printf '%f\n' | sort
+test ! -e metadata.tex
+```
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Created `preliminary/01-authors.tex` | Yes |
+| Renamed abstract → `02-abstract.tex` | Yes |
+| Renamed keywords → `03-keywords.tex` | Yes |
+| Deleted root `metadata.tex` | Yes |
+| Production build | Success |
+| Smoke test | Success (prior minipage / no orphan bst preserved) |
+| Standalone ZIP compile | Success |
+| PDF order | Title → authors → abstract → index terms → I. Introduction |
+| Required ZIP members | All four `preliminary/*.tex` present |
+| Forbidden ZIP members | `metadata.tex`, old preliminary names, `sections/00-abstract.tex` absent |
+| `IEEEtran.cls` SHA-256 | `c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55` |
+| `IEEEtran.cls` mode | `644` |
+| Single active `\title` / `\author` / abstract / keywords | Confirmed in `preliminary/` only |
+
+Historical report rows that still mention `metadata.tex` describe earlier repository states.
+
+---
+
+## High-ROI bug pass (local, uncommitted)
+
+Date (UTC): 2026-07-23
+
+### Issues found and fixed
+
+1. **IEEEtran empty-bibliography footgun** — zero `\cite` with active `\bibliography` fails with `missing \item`. Documented in `README.md` and `references.bib`; kept starter HOWTO citation purpose explicit.
+2. **`scripts/build.sh` citation scan** — fallback BibTeX trigger ignored `preliminary/*.tex`; now scans preliminary + sections with `nullglob`.
+3. **Fragile front-matter wiring** — build and package now require the four `preliminary/` inputs in `main.tex` and reject leftover `\input{metadata}`.
+4. **Outdated SOURCE_AUDIT design notes** — still claimed an empty `references.bib` / pre-preliminary layout; updated to match the current project.
+5. **`algorithmic` comment** — clarified that the `algorithm` package is normally required as well.
+
+### Validation re-run
+
+- `./scripts/build.sh` success
+- Missing `\input{preliminary/01-authors}` correctly fails build (exit 1)
+- Smoke test success
+- Overleaf ZIP membership + obsolete-path + main.tex input checks success
+- Standalone ZIP compile success
+- `IEEEtran.cls` SHA-256 `c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55`, mode `644`

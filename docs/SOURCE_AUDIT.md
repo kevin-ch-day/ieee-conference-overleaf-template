@@ -164,7 +164,10 @@ manually only when a future conference explicitly requires them.
 ## Design decisions for the reusable project
 
 1. Generic IEEE conference template only — no conference-profile selector.
-2. Modular `sections/` layout with brief placeholders, not tutorial essays.
+2. Front matter lives under `preliminary/` (title, authors, abstract, keywords);
+   numbered body sections live under `sections/`.
 3. pdfLaTeX-only toolchain; no layout-override packages.
-4. BibTeX with an empty commented `references.bib` (no fake citations).
+4. Traditional BibTeX (`IEEEtran` style). The starter project keeps one verified
+   IEEEtran HOWTO citation so an empty `thebibliography` does not trip
+   IEEEtran’s `missing \item` failure mode.
 5. Conference-specific margin fixes documented, not enabled.

@@ -37,11 +37,15 @@ that kit are documented but **not enabled** in the active template.
 ```text
 main.tex                 # Assembles the paper
 IEEEtran.cls             # Third-party class (do not reformat)
-metadata.tex             # Title and authors
+preliminary/
+├── 00-title.tex         # Paper title and optional title footnote
+├── 01-authors.tex       # Authors, affiliations, emails, ORCIDs
+├── 02-abstract.tex      # Abstract
+└── 03-keywords.tex      # IEEE index terms / keywords
 commands.tex             # User macros
 references.bib           # BibTeX database
 config/preamble.tex      # Packages and conservative settings
-sections/                # Abstract and body sections
+sections/                # Numbered body sections
 figures/                 # Image assets
 tables/                  # Optional table notes/snippets
 examples/                # Figure, table, equation, author examples
@@ -50,6 +54,9 @@ scripts/                 # build, clean, Overleaf packaging
 tests/smoke-test.tex     # Independent compile check
 latexmkrc                # pdfLaTeX latexmk config
 ```
+
+Title and author definitions are loaded before `\maketitle`. The abstract and
+keywords are inserted afterward.
 
 ## Local build
 
@@ -85,8 +92,11 @@ Full steps: `docs/OVERLEAF_SETUP.md`.
 
 | File / path | Purpose |
 | --- | --- |
-| `metadata.tex` | Title, authors, affiliations, funding footnote |
-| `sections/*.tex` | Abstract and body text |
+| `preliminary/00-title.tex` | Paper title and optional title footnote |
+| `preliminary/01-authors.tex` | Authors, affiliations, emails, and optional ORCIDs |
+| `preliminary/02-abstract.tex` | Paper abstract |
+| `preliminary/03-keywords.tex` | IEEE index terms or keywords |
+| `sections/*.tex` | Numbered paper body |
 | `references.bib` | Verified BibTeX records |
 | `commands.tex` | Paper-specific macros |
 | `figures/` | Image files |
@@ -102,11 +112,17 @@ Full steps: `docs/OVERLEAF_SETUP.md`.
 
 ## How to change the title and authors
 
-Edit `metadata.tex`. Additional author-block patterns (one author, shared
-affiliations, six authors, anonymous review, …) are in
-`examples/author-layouts.tex`.
+Edit the title in `preliminary/00-title.tex`. Edit authors and affiliations in
+`preliminary/01-authors.tex`. Both files are loaded before `\maketitle`.
+Additional author-block patterns (one author, shared affiliations, six authors,
+anonymous review, …) are in `examples/author-layouts.tex`.
 
 ## How to add sections
+
+Preliminary material (title, authors, abstract, keywords) belongs in
+`preliminary/`. The abstract is front matter, not a numbered body section.
+
+For numbered body content:
 
 1. Create `sections/0N-name.tex` with a `\section{...}` and `\label{...}`.
 2. `\input{sections/0N-name}` from `main.tex` in the desired order.
@@ -129,10 +145,17 @@ See `examples/table-example.tex`.
 ## How to add verified references
 
 1. Add authoritative BibTeX entries to `references.bib`.
-2. Cite with `\cite{key}` from section files.
+2. Cite with `\cite{key}` from section files (keep at least one citation while
+   `\bibliography{references}` remains active).
 3. Recompile (`latexmk` or pdflatex → bibtex → pdflatex → pdflatex).
 
 Do not invent DOIs, author lists, or venues.
+
+With IEEEtran, an active bibliography and **zero** citations yields an empty
+reference list and a LaTeX `missing \item` error. Either keep a citation or
+temporarily comment out `\bibliographystyle` / `\bibliography` in `main.tex`.
+The starter cite to the IEEEtran HOWTO in the Introduction exists only to keep
+the default project compiling; remove it when you add real references.
 
 ## Anonymous review copies
 

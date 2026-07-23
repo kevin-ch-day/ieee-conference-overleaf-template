@@ -26,7 +26,6 @@ mkdir -p "$OUT_DIR" "$STAGE"
 INCLUDE_PATHS=(
   main.tex
   IEEEtran.cls
-  metadata.tex
   commands.tex
   references.bib
   latexmkrc
@@ -34,6 +33,7 @@ INCLUDE_PATHS=(
   LICENSE
   CHANGELOG.md
   config
+  preliminary
   sections
   figures
   tables
@@ -80,9 +80,24 @@ echo "Created: $ZIP_PATH"
 echo "ZIP contents:"
 unzip -l "$ZIP_PATH"
 
-REQUIRED=(main.tex IEEEtran.cls metadata.tex commands.tex references.bib)
+REQUIRED=(
+  main.tex
+  IEEEtran.cls
+  commands.tex
+  references.bib
+  preliminary/00-title.tex
+  preliminary/01-authors.tex
+  preliminary/02-abstract.tex
+  preliminary/03-keywords.tex
+)
+FORBIDDEN=(
+  metadata.tex
+  preliminary/01-abstract.tex
+  preliminary/02-keywords.tex
+  sections/00-abstract.tex
+)
 echo
-echo "Verifying required root entries:"
+echo "Verifying required archive members:"
 # Read the full member list first. Piping unzip directly to grep -q can SIGPIPE
 # under `set -o pipefail` when grep exits early on a match.
 mapfile -t ZIP_MEMBERS < <(unzip -Z1 "$ZIP_PATH")
@@ -101,6 +116,44 @@ for req in "${REQUIRED[@]}"; do
     exit 1
   fi
 done
+
+echo
+echo "Verifying obsolete paths are absent:"
+for bad in "${FORBIDDEN[@]}"; do
+  found=0
+  for member in "${ZIP_MEMBERS[@]}"; do
+    if [[ "$member" == "$bad" ]]; then
+      found=1
+      break
+    fi
+  done
+  if [[ "$found" -eq 0 ]]; then
+    echo "  OK  absent $bad"
+  else
+    echo "  UNEXPECTED  $bad" >&2
+    exit 1
+  fi
+done
+
+echo
+echo "Verifying main.tex inputs match packaged preliminary files:"
+for needle in \
+  'preliminary/00-title' \
+  'preliminary/01-authors' \
+  'preliminary/02-abstract' \
+  'preliminary/03-keywords'
+do
+  if grep -Fq "\\input{${needle}}" main.tex; then
+    echo "  OK  main.tex inputs ${needle}"
+  else
+    echo "  MISSING input  ${needle}" >&2
+    exit 1
+  fi
+done
+if grep -Fq '\input{metadata}' main.tex; then
+  echo "  UNEXPECTED  main.tex still inputs metadata" >&2
+  exit 1
+fi
 
 rm -rf "$STAGE"
 echo "Overleaf package ready: $ZIP_PATH"

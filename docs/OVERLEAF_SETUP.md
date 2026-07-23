@@ -50,20 +50,29 @@ Do not select LuaLaTeX or XeLaTeX for this template.
 
 Click **Recompile** and confirm the PDF builds without errors.
 
-## 9. Replace metadata
+## 9. Replace preliminary front matter
 
-Edit `metadata.tex`:
+Edit the files under `preliminary/` (authors and affiliations are part of this
+front-matter directory):
 
-- paper title
-- author names
-- affiliations
-- emails / ORCID (when appropriate)
-- funding footnote (or remove `\thanks`)
+- `preliminary/00-title.tex` — paper title and optional funding footnote
+- `preliminary/01-authors.tex` — authors, affiliations, emails / ORCID
+- `preliminary/02-abstract.tex` — abstract
+- `preliminary/03-keywords.tex` — IEEE keywords / index terms
 
-## 10. Replace placeholder sections
+Also edit:
 
-Edit files under `sections/`. Keep `\section` commands and labels unless you
-intentionally restructure the paper.
+- `sections/*.tex` — numbered body sections
+- `references.bib` — verified bibliography records
+
+Title and authors are defined before `\maketitle`. Abstract and keywords are
+inserted afterward.
+
+## 10. Replace placeholder body sections
+
+Edit files under `sections/` (Introduction through Conclusion). Keep
+`\section` commands and labels unless you intentionally restructure the paper.
+Do not place the abstract under `sections/`.
 
 ## 11. Add verified references
 

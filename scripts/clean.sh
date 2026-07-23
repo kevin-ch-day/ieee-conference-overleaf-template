@@ -22,6 +22,7 @@ echo "Cleaning LaTeX artifacts under ${ROOT}"
 remove_in "$ROOT"
 remove_in "$ROOT/tests"
 remove_in "$ROOT/sections"
+remove_in "$ROOT/preliminary"
 remove_in "$ROOT/examples"
 remove_in "$ROOT/config"
 
