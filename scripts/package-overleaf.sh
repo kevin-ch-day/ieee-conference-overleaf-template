@@ -5,6 +5,15 @@ set -euo pipefail
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 cd "$ROOT"
 
+if ! command -v zip >/dev/null 2>&1; then
+  echo "error: zip is required to create the Overleaf package" >&2
+  exit 1
+fi
+if ! command -v unzip >/dev/null 2>&1; then
+  echo "error: unzip is required to verify the Overleaf package" >&2
+  exit 1
+fi
+
 OUT_DIR="${ROOT}/dist"
 ZIP_NAME="ieee-conference-overleaf-template.zip"
 ZIP_PATH="${OUT_DIR}/${ZIP_NAME}"
@@ -49,6 +58,10 @@ find "$STAGE" \( \
   -name '*.pdf' -o -name '*~' -o -name '.DS_Store' \
 \) -type f -delete
 
+# Normalize permissions on LaTeX sources (class copied executable from some kits).
+find "$STAGE" -type f \( -name '*.cls' -o -name '*.tex' -o -name '*.bib' -o -name '*.md' -o -name latexmkrc \) -exec chmod a-x {} +
+find "$STAGE/scripts" -type f -name '*.sh' -exec chmod a+x {} + 2>/dev/null || true
+
 # Exclude packaging/report/test material not needed on Overleaf.
 rm -rf "$STAGE/tests" "$STAGE/dist" 2>/dev/null || true
 rm -f "$STAGE/BUILD_REPORT.md" 2>/dev/null || true
@@ -70,8 +83,18 @@ unzip -l "$ZIP_PATH"
 REQUIRED=(main.tex IEEEtran.cls metadata.tex commands.tex references.bib)
 echo
 echo "Verifying required root entries:"
+# Read the full member list first. Piping unzip directly to grep -q can SIGPIPE
+# under `set -o pipefail` when grep exits early on a match.
+mapfile -t ZIP_MEMBERS < <(unzip -Z1 "$ZIP_PATH")
 for req in "${REQUIRED[@]}"; do
-  if unzip -l "$ZIP_PATH" | awk '{print $4}' | grep -qx "$req"; then
+  found=0
+  for member in "${ZIP_MEMBERS[@]}"; do
+    if [[ "$member" == "$req" ]]; then
+      found=1
+      break
+    fi
+  done
+  if [[ "$found" -eq 1 ]]; then
     echo "  OK  $req"
   else
     echo "  MISSING  $req" >&2

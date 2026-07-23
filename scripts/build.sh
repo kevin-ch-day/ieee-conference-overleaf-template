@@ -19,15 +19,16 @@ else
 
   pdflatex -interaction=nonstopmode -file-line-error main.tex
 
-  # Run BibTeX only when the document requested a bibliography and citations
-  # or bib data are present. An empty references.bib with no \cite is fine
-  # to skip, avoiding noisy bibtex failures.
+  # Run BibTeX when the document uses a bibliography and either citations or
+  # BibTeX entries are present. Do not swallow BibTeX failures.
   if grep -q '\\bibliography{' main.tex \
      && { grep -q '\\cite{' sections/*.tex main.tex 2>/dev/null \
           || grep -qE '^[[:space:]]*@' references.bib 2>/dev/null; }; then
-    if command -v bibtex >/dev/null 2>&1; then
-      bibtex main || true
+    if ! command -v bibtex >/dev/null 2>&1; then
+      echo "error: bibtex is required for the bibliography" >&2
+      exit 1
     fi
+    bibtex main
   fi
 
   pdflatex -interaction=nonstopmode -file-line-error main.tex

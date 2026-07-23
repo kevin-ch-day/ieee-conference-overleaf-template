@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+### Fixed
+
+- Corrected brace errors in figure placeholder examples that caused
+  `Extra }, or forgotten \endgroup` when examples were `\input`.
+- Stopped `scripts/build.sh` from ignoring BibTeX failures (`|| true`).
+- Fixed Overleaf ZIP membership checks that could false-fail under
+  `set -o pipefail` when `grep -q` exited early (SIGPIPE).
+- Normalized `IEEEtran.cls` file mode to non-executable (content unchanged).
+- Removed incomplete lone `\bibliographystyle` from the smoke test.
+- Made packaging require `zip`/`unzip` and normalize staged file modes.
+
 ### Added
 
 - Reusable generic IEEE conference LaTeX template based on an audited author-kit

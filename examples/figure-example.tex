@@ -7,10 +7,15 @@
 % --- Single-column figure (placeholder box; no external image required) ---
 \begin{figure}[t]
 \centering
-\fbox{\parbox{0.9\columnwidth}{\centering\vspace{1.2cm}
-Placeholder figure area.\\
-Replace with \texttt{\textbackslash includegraphics\{filename\}}.}
-\vspace{1.2cm}}}
+\fbox{%
+  \begin{minipage}{0.9\columnwidth}
+    \centering
+    \vspace{1.2cm}
+    Placeholder figure area.\\
+    Replace with an \texttt{includegraphics} command.
+    \vspace{1.2cm}
+  \end{minipage}%
+}
 \caption{Example single-column figure caption.}
 \label{fig:example-single}
 \end{figure}
@@ -21,9 +26,14 @@ Replace with \texttt{\textbackslash includegraphics\{filename\}}.}
 % --- Two-column (full-width) figure ---
 \begin{figure*}[t]
 \centering
-\fbox{\parbox{0.95\textwidth}{\centering\vspace{1.5cm}
-Placeholder wide figure area spanning both columns.}
-\vspace{1.5cm}}}
+\fbox{%
+  \begin{minipage}{0.95\textwidth}
+    \centering
+    \vspace{1.5cm}
+    Placeholder wide figure area spanning both columns.
+    \vspace{1.5cm}
+  \end{minipage}%
+}
 \caption{Example two-column figure caption.}
 \label{fig:example-wide}
 \end{figure*}

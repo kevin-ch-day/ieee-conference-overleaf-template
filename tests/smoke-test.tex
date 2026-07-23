@@ -50,9 +50,14 @@ The soft reference \eqref{eq:smoke} should resolve after recompilation.
 
 \begin{figure}[t]
 \centering
-\fbox{\parbox{0.85\columnwidth}{\centering\vspace{0.8cm}
-Smoke-test placeholder figure.
-\vspace{0.8cm}}}
+\fbox{%
+  \begin{minipage}{0.85\columnwidth}
+    \centering
+    \vspace{0.8cm}
+    Smoke-test placeholder figure.
+    \vspace{0.8cm}
+  \end{minipage}%
+}
 \caption{Smoke-test figure caption.}
 \label{fig:smoke}
 \end{figure}
@@ -76,7 +81,6 @@ Beta & Value B \\
 Table~\ref{tab:smoke} confirms table numbering and cross-references.
 
 % Bibliography style declaration for toolchain coverage. No .bib file and no
-% \cite commands are required for this smoke test.
-\bibliographystyle{IEEEtran}
+% \cite / \bibliography commands are required for this smoke test.
 
 \end{document}
