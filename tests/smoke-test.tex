@@ -1,0 +1,82 @@
+% Independent smoke test for the reusable IEEE conference template.
+% Compile from the repository root:
+%   latexmk -pdf -outdir=tests tests/smoke-test.tex
+% This file must not require shell escape, network access, or files outside
+% the repository.
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+
+\title{Smoke Test Title}
+\author{%
+\IEEEauthorblockN{Author One}
+\IEEEauthorblockA{\textit{Department Name} \\
+\textit{Organization Name}\\
+City, Country \\
+author.one@example.edu}%
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This smoke test verifies IEEE conference mode formatting for title, authors,
+abstract, keywords, sections, equations, figures, and tables.
+\end{abstract}
+
+\begin{IEEEkeywords}
+smoke test, IEEEtran, conference, LaTeX
+\end{IEEEkeywords}
+
+\section{Smoke Test Section}
+\label{sec:smoke}
+
+\subsection{Smoke Test Subsection}
+\label{sec:smoke-sub}
+
+Let $u$ be an input and $v$ an output related by
+\begin{equation}
+\label{eq:smoke}
+v = 2u + 1.
+\end{equation}
+The soft reference \eqref{eq:smoke} should resolve after recompilation.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.85\columnwidth}{\centering\vspace{0.8cm}
+Smoke-test placeholder figure.
+\vspace{0.8cm}}}
+\caption{Smoke-test figure caption.}
+\label{fig:smoke}
+\end{figure}
+
+Fig.~\ref{fig:smoke} is a placeholder figure used only for compilation checks.
+
+\begin{table}[t]
+\caption{Smoke-test table with placeholder values}
+\label{tab:smoke}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value \\
+\midrule
+Alpha & Value A \\
+Beta & Value B \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:smoke} confirms table numbering and cross-references.
+
+% Bibliography style declaration for toolchain coverage. No .bib file and no
+% \cite commands are required for this smoke test.
+\bibliographystyle{IEEEtran}
+
+\end{document}

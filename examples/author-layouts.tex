@@ -1,0 +1,140 @@
+% Author-layout examples for IEEEtran conference mode.
+% Copy one pattern into metadata.tex. Do not activate all layouts at once.
+% Replace placeholders only; do not invent real identities.
+
+% =============================================================================
+% 1) One author
+% =============================================================================
+% \author{%
+% \IEEEauthorblockN{Author One}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% author.one@example.edu}%
+% }
+
+% =============================================================================
+% 2) Two authors at one affiliation
+% =============================================================================
+% \author{%
+% \IEEEauthorblockN{Author One and Author Two}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% \{one,two\}@example.edu}%
+% }
+
+% =============================================================================
+% 3) Two authors at different affiliations (default pattern in metadata.tex)
+% =============================================================================
+% \author{%
+% \IEEEauthorblockN{Author One}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% author.one@example.edu}%
+% \and
+% \IEEEauthorblockN{Author Two}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% author.two@example.edu}%
+% }
+
+% =============================================================================
+% 4) Three authors
+% =============================================================================
+% \author{%
+% \IEEEauthorblockN{Author One}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% author.one@example.edu}%
+% \and
+% \IEEEauthorblockN{Author Two}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% author.two@example.edu}%
+% \and
+% \IEEEauthorblockN{Author Three}
+% \IEEEauthorblockA{\textit{Department Name} \\
+% \textit{Organization Name}\\
+% City, Country \\
+% author.three@example.edu}%
+% }
+
+% =============================================================================
+% 5) Six authors (IEEEtran conference layouts commonly support up to six)
+% =============================================================================
+% \author{%
+% \IEEEauthorblockN{Author One}
+% \IEEEauthorblockA{\textit{Dept.} \\
+% \textit{Org.}\\
+% City, Country \\
+% a1@example.edu}
+% \and
+% \IEEEauthorblockN{Author Two}
+% \IEEEauthorblockA{\textit{Dept.} \\
+% \textit{Org.}\\
+% City, Country \\
+% a2@example.edu}
+% \and
+% \IEEEauthorblockN{Author Three}
+% \IEEEauthorblockA{\textit{Dept.} \\
+% \textit{Org.}\\
+% City, Country \\
+% a3@example.edu}
+% \and
+% \IEEEauthorblockN{Author Four}
+% \IEEEauthorblockA{\textit{Dept.} \\
+% \textit{Org.}\\
+% City, Country \\
+% a4@example.edu}
+% \and
+% \IEEEauthorblockN{Author Five}
+% \IEEEauthorblockA{\textit{Dept.} \\
+% \textit{Org.}\\
+% City, Country \\
+% a5@example.edu}
+% \and
+% \IEEEauthorblockN{Author Six}
+% \IEEEauthorblockA{\textit{Dept.} \\
+% \textit{Org.}\\
+% City, Country \\
+% a6@example.edu}%
+% }
+
+% =============================================================================
+% 6) Multiple authors sharing affiliations (compact shared block)
+% =============================================================================
+% \author{%
+% \IEEEauthorblockN{Author One\textsuperscript{*},
+% Author Two\textsuperscript{*}, and
+% Author Three\textsuperscript{\dag}}
+% \IEEEauthorblockA{\textsuperscript{*}Department Name,
+% Organization Alpha, City, Country\\
+% \textsuperscript{\dag}Department Name,
+% Organization Beta, City, Country\\
+% \{a1,a2\}@alpha.example.edu,
+% a3@beta.example.edu}%
+% }
+
+% =============================================================================
+% 7) Anonymous review formatting (manual; no conditional system)
+% =============================================================================
+% For double-blind review, replace identifying author blocks, emails, ORCIDs,
+% funding footnotes, acknowledgments, and self-revealing citations as required
+% by the conference author kit. A minimal anonymous block:
+%
+% \author{%
+% \IEEEauthorblockN{Anonymous Author(s)}
+% \IEEEauthorblockA{Affiliation withheld for review}%
+% }
+%
+% Restore full author information for the camera-ready version. Keep a private
+% checklist of every anonymization change so nothing is missed later.
+%
+% Optional ORCID: append an ORCID URL on an affiliation line when allowed:
+%   https://orcid.org/0000-0000-0000-0000
+% Use only a verified ORCID belonging to the author.

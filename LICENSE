@@ -19,3 +19,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party notice
+
+The file IEEEtran.cls bundled with this repository is not covered by the MIT
+License above. It is third-party material distributed under the LaTeX Project
+Public License (LPPL) with its own copyright notices retained in the file.
+This repository does not claim ownership of IEEEtran.cls or of upstream
+IEEEtran documentation such as IEEEtran_HOWTO.pdf (which is not bundled here).

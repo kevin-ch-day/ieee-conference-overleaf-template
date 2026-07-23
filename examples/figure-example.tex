@@ -1,0 +1,39 @@
+% Example figure patterns for IEEE conference papers.
+% Copy a block into a section file when needed. Replace the placeholder box
+% with \includegraphics{...} once a real image is placed under figures/.
+% Caption below the figure; label after the caption; cite with Fig.~\ref{...}.
+% Do not use [H]. Prefer [t], [b], or [tb] placement.
+
+% --- Single-column figure (placeholder box; no external image required) ---
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.9\columnwidth}{\centering\vspace{1.2cm}
+Placeholder figure area.\\
+Replace with \texttt{\textbackslash includegraphics\{filename\}}.}
+\vspace{1.2cm}}}
+\caption{Example single-column figure caption.}
+\label{fig:example-single}
+\end{figure}
+
+% Soft cross-reference example (use after the figure exists in the document):
+% Fig.~\ref{fig:example-single} shows \ldots
+
+% --- Two-column (full-width) figure ---
+\begin{figure*}[t]
+\centering
+\fbox{\parbox{0.95\textwidth}{\centering\vspace{1.5cm}
+Placeholder wide figure area spanning both columns.}
+\vspace{1.5cm}}}
+\caption{Example two-column figure caption.}
+\label{fig:example-wide}
+\end{figure*}
+
+% Relative image path example (after adding figures/myfigure.pdf):
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\columnwidth]{myfigure}
+% \caption{Caption text.}
+% \label{fig:myfigure}
+% \end{figure}
+% With \graphicspath{{figures/}} in config/preamble.tex, the file is resolved
+% from the figures/ directory. Prefer PDF or PNG assets checked into figures/.

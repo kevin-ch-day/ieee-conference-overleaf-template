@@ -1,0 +1,35 @@
+% IEEE conference paper template (generic, reusable).
+% Compiler: pdfLaTeX. Do not use geometry, fullpage, or similar layout packages.
+% Always compare this project against the official author kit for your target conference.
+\documentclass[conference]{IEEEtran}
+
+\input{config/preamble}
+\input{commands}
+\input{metadata}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/00-abstract}
+
+\begin{IEEEkeywords}
+IEEE conference template, research paper, LaTeX, Overleaf
+\end{IEEEkeywords}
+
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-methodology}
+\input{sections/04-results}
+\input{sections/05-discussion}
+\input{sections/06-limitations}
+\input{sections/07-conclusion}
+
+% Uncomment when required by the target conference.
+% \section*{Acknowledgment}
+% Add acknowledgment text here.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

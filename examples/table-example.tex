@@ -1,0 +1,39 @@
+% Example table patterns for IEEE conference papers.
+% Caption above the table; label after the caption (or inside the float after
+% \caption); cite with Table~\ref{...}. Values below are neutral placeholders,
+% not experimental results. Do not use [H].
+
+% --- Single-column table ---
+\begin{table}[t]
+\caption{Example single-column table with placeholder values}
+\label{tab:example-single}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Category & Metric & Value \\
+\midrule
+Item 1 & Metric A & Value A \\
+Item 2 & Metric B & Value B \\
+Item 3 & Metric C & Value C \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Soft cross-reference example:
+% Table~\ref{tab:example-single} summarizes \ldots
+
+% --- Two-column (full-width) table ---
+\begin{table*}[t]
+\caption{Example two-column table with placeholder values}
+\label{tab:example-wide}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Group & Column A & Column B & Column C \\
+\midrule
+Alpha & Value A & Value B & Value C \\
+Beta  & Value A & Value B & Value C \\
+Gamma & Value A & Value B & Value C \\
+\bottomrule
+\end{tabular}
+\end{table*}

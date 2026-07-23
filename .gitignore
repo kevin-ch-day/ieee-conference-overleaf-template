@@ -1,0 +1,43 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*-blx.bib
+
+# Generated PDFs (sources remain tracked)
+*.pdf
+!docs/**/*.pdf
+
+# Packaging output
+dist/
+
+# Editor and OS debris
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+.idea/
+.vscode/
+*.code-workspace
+
+# TeX intermediate
+*.dvi
+*.ps
+*.xdv
