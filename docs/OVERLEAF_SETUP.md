@@ -72,7 +72,9 @@ inserted afterward.
 
 Edit files under `sections/` (Introduction through Conclusion). Keep
 `\section` commands and labels unless you intentionally restructure the paper.
-Do not place the abstract under `sections/`.
+Do not place the abstract under `sections/`. Put limitations under Discussion
+as `\subsection{Limitations}` in `sections/05-discussion.tex`, not as a
+separate numbered section.
 
 ## 11. Add verified references
 

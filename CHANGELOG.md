@@ -6,6 +6,9 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Moved limitations into a final `\subsection{Limitations}` under Discussion
+  and removed the standalone `sections/06-limitations.tex` body section.
+- Renumbered the conclusion to `sections/06-conclusion.tex`.
 - Reorganized `preliminary/` into logical paper order: title, authors,
   abstract, and keywords (`00`–`03`).
 - Moved author and affiliation definitions from root-level `metadata.tex`

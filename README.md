@@ -45,7 +45,13 @@ preliminary/
 commands.tex             # User macros
 references.bib           # BibTeX database
 config/preamble.tex      # Packages and conservative settings
-sections/                # Numbered body sections
+sections/
+├── 01-introduction.tex
+├── 02-background.tex
+├── 03-methodology.tex
+├── 04-results.tex
+├── 05-discussion.tex   # includes Limitations subsection
+└── 06-conclusion.tex
 figures/                 # Image assets
 tables/                  # Optional table notes/snippets
 examples/                # Figure, table, equation, author examples
@@ -121,6 +127,10 @@ anonymous review, …) are in `examples/author-layouts.tex`.
 
 Preliminary material (title, authors, abstract, keywords) belongs in
 `preliminary/`. The abstract is front matter, not a numbered body section.
+
+Limitations and threats to validity belong as the final subsection of
+`sections/05-discussion.tex`, not as a standalone section. Methodology may
+still note study-design scope when those choices are introduced.
 
 For numbered body content:
 

@@ -320,3 +320,47 @@ Date (UTC): 2026-07-23
 - Overleaf ZIP membership + obsolete-path + main.tex input checks success
 - Standalone ZIP compile success
 - `IEEEtran.cls` SHA-256 `c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55`, mode `644`
+
+---
+
+## Limitations under Discussion (local, uncommitted)
+
+Date (UTC): 2026-07-23
+
+### Structural changes
+
+- Deleted `sections/06-limitations.tex`
+- Renamed `sections/07-conclusion.tex` → `sections/06-conclusion.tex`
+- Added `\subsection{Limitations}` as the final subsection of
+  `sections/05-discussion.tex`
+- Updated `main.tex` body inputs to end with Discussion then Conclusion
+- Updated packaging forbidden/required checks, README, Overleaf setup, and
+  changelog
+
+### Commands executed
+
+```bash
+./scripts/clean.sh
+./scripts/build.sh
+latexmk -pdf -outdir=tests tests/smoke-test.tex
+./scripts/package-overleaf.sh
+unzip -q dist/ieee-conference-overleaf-template.zip -d /tmp/ieee-lim-zip
+cd /tmp/ieee-lim-zip && latexmk -pdf main.tex
+grep -RInE '06-limitations|07-conclusion' . --exclude-dir=.git --exclude-dir=dist
+find sections -maxdepth 1 -type f -printf '%f\n' | sort
+```
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Production build | Success |
+| Smoke test | Success |
+| Standalone ZIP compile | Success |
+| PDF section order | … → V. Discussion → A. Limitations → VI. Conclusion |
+| Obsolete section files absent from ZIP | `06-limitations.tex`, `07-conclusion.tex` |
+| Required `sections/05-discussion.tex` / `06-conclusion.tex` in ZIP | Present |
+| `IEEEtran.cls` SHA-256 | `c972aca108fda004c3514d63658e02816da2e54d9a1451e870b9bd970e003f55` |
+| `IEEEtran.cls` mode | `644` |
+
+Historical BUILD_REPORT ZIP listings that still name `sections/06-limitations.tex` or `sections/07-conclusion.tex` describe earlier trees.

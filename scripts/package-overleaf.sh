@@ -89,12 +89,16 @@ REQUIRED=(
   preliminary/01-authors.tex
   preliminary/02-abstract.tex
   preliminary/03-keywords.tex
+  sections/05-discussion.tex
+  sections/06-conclusion.tex
 )
 FORBIDDEN=(
   metadata.tex
   preliminary/01-abstract.tex
   preliminary/02-keywords.tex
   sections/00-abstract.tex
+  sections/06-limitations.tex
+  sections/07-conclusion.tex
 )
 echo
 echo "Verifying required archive members:"
